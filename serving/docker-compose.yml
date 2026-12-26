@@ -1,0 +1,16 @@
+services:
+  alok-30b-vllm:
+    image: vllm/vllm-openai:latest
+    container_name: wrythmai-alok-30b
+    runtime: nvidia
+    ports:
+      - "8000:8000"
+    ipc: host
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    command: >
+      --model WrythmAI/Alok-30B
+      --dtype bfloat16
+      --max-model-len 131072
+      --enable-auto-tool-choice
+      --port 8000

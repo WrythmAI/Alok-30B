@@ -1,0 +1,11 @@
+name: Feature or Integration Request
+description: Propose a serving backend integration, cookbook example, or benchmark addition
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the integration or improvement and why it helps Alok-30B users.
+    validations:
+      required: true

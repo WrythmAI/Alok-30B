@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hugging Face Community Discussions
+    url: https://huggingface.co/WrythmAI/Alok-30B/discussions
+    about: Ask model usage questions or share community benchmarks on Hugging Face.
+  - name: Official GGUF Quantizations
+    url: https://huggingface.co/WrythmAI/Alok-30B-GGUF
+    about: Download official imatrix Q8_0, Q6_K, UD-Q4_K_XL and mmproj vision builds.

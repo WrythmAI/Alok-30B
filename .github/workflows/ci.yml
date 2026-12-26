@@ -1,0 +1,27 @@
+name: Repository Integrity CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax-Check Engines & Examples
+        run: python -m py_compile engines/*.py examples/*.py
+      - name: Validate JSON Artifacts
+        run: python -c "import json, glob; [json.load(open(p, encoding='utf-8')) for p in glob.glob('**/*.json', recursive=True)]"
+      - name: Verify Core Release Assets & Legal Files
+        run: |
+          test -f LICENSE && test -f NOTICE && test -f CITATION.cff && test -f CHANGELOG.md
+          test -f templates/chat_template.jinja
+          test -f assets/alok_hero_banner.png && test -f assets/alok_architecture.png
+          test -f assets/alok_benchmarks.png && test -f assets/alok_gguf_quant_cert.png
+          test -f assets/alok_efficiency_speed.png

@@ -1,0 +1,7 @@
+# Run directly with zero local setup:
+#   ollama run hf.co/WrythmAI/Alok-30B-GGUF:UD-Q4_K_XL
+# Or build a custom local tag from a downloaded GGUF:
+FROM ./Alok-30B-UD-Q4_K_XL.gguf
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER num_ctx 32768

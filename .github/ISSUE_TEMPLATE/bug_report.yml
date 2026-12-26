@@ -1,0 +1,29 @@
+name: Bug Report
+description: Report a bug in inference engines, chat templates, GGUF serving, or examples
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - BF16 Safetensors / Transformers
+        - GGUF (llama.cpp / Ollama / LM Studio)
+        - AlokMetalDecoderV4 (FP8 HIP)
+        - Alok High Engine (alok_apex_high.py)
+        - Chat Template / Tool Calling
+        - Multimodal Vision (ViT-G/14 / mmproj)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Reproduction
+      description: Provide clear reproduction steps and expected vs. actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "GPU/RAM, OS, transformers / llama.cpp / vLLM version"

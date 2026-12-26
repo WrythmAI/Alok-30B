@@ -1,0 +1,11 @@
+Alok-30B
+Copyright 2026 Wrythm AI (Founded by Shivraj Gurjar)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+This model is a derivative work built upon meta-models/Muse-Glimmer-1.5-30B (Apache 2.0).
+All Alok-30B model weights, sovereign chat template, Alok High test-time reasoning engine
+(alok_apex_high.py), native FP8 decoder (alok_metal_decoder_v4.py), and companion speculative
+assistant (WrythmAI/Alok-30B-assistant) are released by Wrythm AI under Apache 2.0.

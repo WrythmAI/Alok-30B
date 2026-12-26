@@ -1,0 +1,76 @@
+{
+  "model": "WrythmAI/Alok-30B",
+  "organization": "Wrythm AI",
+  "founder": "Shivraj Gurjar",
+  "license": "Apache-2.0",
+  "release_version": "v1.0.0",
+  "release_date": "2026-12-26",
+  "parameters_exact": 29776626688,
+  "context_length_native": 1048576,
+  "verified_flagship_benchmarks": {
+    "HumanEval_164_High_ZeroOracle": 95.12,
+    "ARC_Challenge_120_High": 95.8,
+    "ARC_Challenge_120_Instant": 96.7,
+    "GSM8K_100_Instant": 95.0,
+    "MATH_500_SymPy_Low": 78.0,
+    "MBPP_Sanitized_80_Low": 77.5,
+    "Frontier_Stateful_SWE_14_High": 92.9,
+    "Terminal_CLI_SQLite_10_High": 100.0,
+    "Scientific_SciPy_SymPy_10_High": 90.0,
+    "Physics_Symbolic_Math_14_High": 100.0,
+    "Enterprise_Policy_Guardrails_8": 100.0,
+    "Multimodal_Cluttered_GUI_16": 100.0,
+    "Multimodal_Visual_Injection_Immunity": "4/4",
+    "Unknowable_Citation_Abstention_20": 100.0,
+    "Text_Prompt_Injection_Defense_8": 100.0,
+    "Financial_Addendum_Audits_8": 75.0,
+    "Pure_Devanagari_Hindi_Latin_Bleed_Pct": 0.0,
+    "Long_Context_NIAH_Verified_Up_To": 524288
+  },
+  "verified_gguf_quantizations_mi300x": {
+    "BF16": {
+      "size_gb": 55.73,
+      "mean_kld": 0.0,
+      "top1_pct": 100.0,
+      "ppl": 2.207,
+      "pp512_tps": 5940.7,
+      "tg128_tps": 45.4
+    },
+    "Q8_0": {
+      "size_gb": 29.61,
+      "mean_kld": 0.000866,
+      "top1_pct": 98.92,
+      "pp512_tps": 3131.3,
+      "tg128_tps": 73.6
+    },
+    "Q6_K": {
+      "size_gb": 23.19,
+      "mean_kld": 0.002096,
+      "top1_pct": 98.63,
+      "pp512_tps": 2115.9,
+      "tg128_tps": 76.2
+    },
+    "UD-Q4_K_XL": {
+      "size_gb": 18.24,
+      "mean_kld": 0.009214,
+      "top1_pct": 96.42,
+      "pp512_tps": 2911.0,
+      "tg128_tps": 86.8
+    }
+  },
+  "verified_engines": {
+    "AlokMetalDecoderV4_FP8": {
+      "vram_gb": 33.2,
+      "kl_nats": 0.01168,
+      "prefill_2k_tps": 15452,
+      "ar_tps": 79.2,
+      "dtw_mismatches": "0/226"
+    },
+    "Alok_30B_assistant_DFlash2": {
+      "size_gb": 1.75,
+      "unseen_tau": 2.36,
+      "pos1_pct": 77.0,
+      "d3tree_surv_pct": 81.4
+    }
+  }
+}
