@@ -1,16 +1,66 @@
 services:
-  alok-30b-vllm:
+  alok-vllm:
     image: vllm/vllm-openai:latest
-    container_name: wrythmai-alok-30b
-    runtime: nvidia
-    ports:
-      - "8000:8000"
-    ipc: host
+    profiles: ["vllm"]
+    ports: ["8000:8000"]
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
     volumes:
-      - ~/.cache/huggingface:/root/.cache/huggingface
+      - hf_cache:/root/.cache/huggingface
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     command: >
-      --model WrythmAI/Alok-30B
-      --dtype bfloat16
-      --max-model-len 131072
-      --enable-auto-tool-choice
-      --port 8000
+      WrythmAI/Alok-30B --dtype bfloat16 --reasoning-parser muse --tool-call-parser muse
+      --enable-auto-tool-choice --served-model-name Alok-30B
+      --speculative-config '{"method":"dflash","model":"WrythmAI/Alok-30B-assistant","num_speculative_tokens":15}'
+
+  alok-sglang:
+    image: lmsysorg/sglang:latest
+    profiles: ["sglang"]
+    ports: ["30000:30000"]
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    entrypoint: ["python3", "-m", "sglang.launch_server"]
+    command: >
+      --model-path WrythmAI/Alok-30B --host 0.0.0.0 --port 30000
+      --reasoning-parser muse --tool-call-parser muse
+      --speculative-algorithm DFLASH --speculative-draft-model-path WrythmAI/Alok-30B-assistant
+      --speculative-num-draft-tokens 16
+
+  alok-llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    profiles: ["llamacpp"]
+    ports: ["8080:8080"]
+    volumes:
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      -m /models/Alok-30B-UD-Q4_K_XL.gguf --mmproj /models/mmproj-Alok-30B-Q8_0.gguf
+      -md /models/dflash-Alok-30B-INT4-Q4_K.gguf --spec-type draft-dflash2 --spec-draft-n-max 15
+      -ngl 99 -ngld 99 -fa on --jinja -c 32768 --temp 1.0 --top-p 0.95 --top-k 64 --repeat-penalty 1.0
+      --host 0.0.0.0 --port 8080
+
+volumes:
+  hf_cache:

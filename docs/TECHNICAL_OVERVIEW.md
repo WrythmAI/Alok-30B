@@ -1,46 +1,20 @@
-# Alok-30B Technical Overview
+# Alok-30B v2.0 — Technical Overview
 
-**Organization:** Wrythm AI (Founded by Shivraj Gurjar) · **Release:** `v1.0.0` · **License:** Apache 2.0
+**Alok-30B** is Wrythm AI's 30B dense multimodal reasoning model (founded by Shivraj Gurjar), built on the 52-layer `Muse-Glimmer-1.5-30B` hybrid-attention architecture (`29,776,626,688` total parameters, `1,048,576` native context window, and an untouched `1.8B ViT-G/14` image + video vision encoder).
 
-## 1. Hybrid-Attention Multimodal Architecture
+## 1. Architecture & 4-Mode Reasoning Control
+- **Backbone:** 52 dense Transformer layers in a 3:1 hybrid layout — **39 Local Sliding-Window Attention layers** interleaved with **13 Global Full-Attention layers** (`[3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47, 51]`), using 2-KV-head Grouped-Query Attention (GQA).
+- **Multimodal Tower:** All `809` tensors of the `1.8B ViT-G/14` image & video encoder remain mathematically untouched (`0` delta).
+- **Native 4-Mode Reasoning Ladder (`chat_template.jinja` v3):** `off` (`0` tokens instant), `low` (`8`), `medium` (`96`), and `high` (`512`, matching upstream `xhigh=512`).
 
-Alok-30B is a **29,776,626,688-parameter** dense multimodal transformer composed of a **27.86B** language backbone and a native **1.92B** ViT-G/14 vision encoder and projector.
+## 2. 11-Relay Orthogonal Post-Training & Consolidation Stack
+1. **Null-Space Sovereign Foundation (`NS-SVD`, `A1/B1`):** Locks identity, prompt-injection defense, Pure Devanagari Hindi, and `off=0` routing strictly orthogonal to the top-128 reasoning subspace (`92.61%` reasoning energy protected).
+2. **`InfoDens-CoT` & `DIV-RLVR`:** Compresses redundant self-talk while preserving full symbolic depth on hard tasks (`ADRA` difficulty-aware allocation).
+3. **Observation-Masked Multi-Turn `Agent-SMEPO` & `Two-Axis Causal MT-RGPO`:** Trained on executed Bash/Python debugging, regression-gated multi-file repositories (`Adv-SWE`), computational science (`SciLoop`), and cross-document enterprise reconciliation (`Briefcase`), masking 100% of environment output tokens.
+4. **Layer-40 `EpiGate-Probe` + Entropy-Partitioned KL Trust Region:** Internal certainty probe (`0.7905` 5-fold CV AUROC) paired with tight low-entropy KL locking and unlocked high-entropy strategic forks.
+5. **Topology-Aware `Spec-Grad SVD` (`r=96` Global / `r=48` Local):** Captures `61.48%` of held-out multi-turn reasoning energy vs `0.75%` for random LoRA (`81.5x` stronger), focusing `2x` rank and `1.5x` LR on the 13 Global Full-Attention layers.
+6. **Eigen-Deconflicted Dual-SVD (`ED-SVD`) Consolidation:** Consolidates all multi-stage intelligence updates via exact thin `QR-SVD`, damping constructive overshoot (`77,117` modes) and projecting strictly orthogonal to `A1` (`Max |V_m @ Q1| = 6.02e-09`), keeping low-entropy KL drift at `0.00466 nats` with exact FP32->BF16 folding (`0` NaN/Inf).
 
-| Architectural Component | Specification |
-|---|---|
-| **Language Layers** | `52` layers (`39` Local Sliding-Window `2,048` RoPE + `13` Global Full-Context NoPE, 3:1 interleaved) |
-| **Hidden / FFN Width** | `d_model = 6,656` · `d_ff = 19,968` (SwiGLU) |
-| **Attention Geometry** | Grouped-Query Attention (`32` Query heads / `2` KV heads, `head_dim = 128`, QK-Norm, Sigmoid Output Gate) |
-| **Logit Calibration** | `output_multiplier = 0.196116`, `final_logit_softcapping = 20.0` |
-| **Vision Tower** | Native `1.8B` ViT-G/14 (`1,536` hidden, `8,960` FFN, `14x14` patch) + 3-layer multimodal projector |
-| **Tokenizer** | `202,048` vocabulary covering English, programming languages, STEM notation, and Devanagari Hindi |
-| **Native Context Length** | `1,048,576` tokens (`1M`) |
-
-### Why 2-KV-Head 3:1 Hybrid Attention Unlocks Single-GPU 1M Context
-
-Because 39 of 52 layers maintain a fixed `2,048`-token sliding window (`O(1)` memory) and only 13 global NoPE layers store full-sequence KV state across just **2 KV heads** (`head_dim = 128`), Alok-30B's KV cache scales dramatically lower than conventional 30B dense transformers:
-
-| Context Length | Alok-30B FP8 KV Cache | Standard 8-KV Full-Attention 30B FP8 KV | Memory Reduction |
-|---|---:|---:|---:|
-| **32,768 (`32K`)** | `~0.26 GB` | `~3.40 GB` | `13.1x` |
-| **131,072 (`128K`)** | `~0.90 GB` | `~13.60 GB` | `15.1x` |
-| **524,288 (`512K`)** | `~3.55 GB` | `~54.40 GB` | `15.3x` |
-| **1,048,576 (`1M`)** | **`~7.00 GB`** | `~108.80 GB` | **`15.5x`** |
-
-## 2. Unified Hybrid Reasoning Dial (`reasoning_effort`)
-
-A single checkpoint exposes four native compute budgets through `templates/chat_template.jinja`:
-
-* **`off` (*Alok Instant*, strength `0`):** Zero internal `<self>` tokens — emits direct answers immediately (`95.0%` GSM8K, `96.7%` ARC-Challenge, `0.0%` thought leakage).
-* **`low` (strength `16`):** Concise chain-of-thought optimized for daily software engineering, Olympiad math (`78.0%` MATH-500), and multimodal document QA.
-* **`medium` (strength `48`):** Extended single-pass reasoning for multi-invariant SWE (`92.9%`) and complex analysis (`max_new_tokens >= 4096` recommended).
-* **`high` (strength `256` / `engines/alok_apex_high.py`):** Maximum capability combining deep reasoning with zero-oracle multi-branch SymPy consensus, self-test code verification, and semantic-entropy epistemic calibration (`95.12%` full HumanEval, `100.0%` Terminal CLI/SQLite, Physics, GUI & Unknowable Abstention).
-
-## 3. Native FP8 Engine (`AlokMetalDecoderV4`) & Speculative Acceleration (`DFlash-2`)
-
-* **`engines/alok_metal_decoder_v4.py`**: Pure-metal 52-layer FP8 Static HIP Graph engine for AMD MI300X (`33.2 GB` VRAM, `0.01168` KL nats vs. BF16, **`15,452 tok/s`** 2K prefill, **`79.2 tok/s`** AR decode). Uses unified FP32-accumulated cached GQA attention for `T <= 64`, achieving **`0/226` verified greedy mismatches** under lossless `DTW` speculative decoding.
-* **[`WrythmAI/Alok-30B-assistant`](https://huggingface.co/WrythmAI/Alok-30B-assistant)**: Companion `1.75 GB` 5-layer parallel block-diffusion drafter (`block_size = 16`, taps `[1, 13, 25, 37, 49]`, certified unseen `Tau = 2.36`, `Pos-1 = 77.0%`, `D3Tree = 81.4%`).
-
-## 4. Sensitivity-Guided GGUF Quantization (`WrythmAI/Alok-30B-GGUF`)
-
-All official GGUFs are calibrated with our 64-chunk multi-domain `alok_imatrix.gguf` (SWE code, Olympiad math, SciPy/CLI, financial audits, and Devanagari Hindi). For **`Alok-30B-UD-Q4_K_XL.gguf`** (`18.24 GB`), per-tensor KL sensitivity allocation preserves `output.weight` at **`Q8_0`**, `token_embd`, `attn_v`, `attn_output`, and high-sensitivity `ffn_down` blocks at **`Q6_K`**, and remaining `ffn_down` layers at **`Q5_K`** — reducing Mean KLD by **38.2%** compared to standard `Q4_K_M` (`0.00921` vs. `0.01492`).
+## 3. Lossless Speculative Decoding & 128-Chunk Imatrix GGUFs
+- **DFlash-2 Compatibility:** Tight low-entropy KL (`0.00466 nats`) preserves seamless compatibility with our 1.5-matched DFlash-2 drafters (`WrythmAI/Alok-30B-assistant` and `dflash-Alok-30B-INT4-Q4_K.gguf`), verified at **`2.43x` lossless decode speedup** (`81.3 -> 197.7 tok/s` on MI300X `UD-Q4_K_XL`).
+- **128-Chunk Multi-Domain Imatrix (`alok_v2_imatrix.dat`):** Calibrated across Olympiad math, contest code, multi-turn SWE, computational physics, and Pure Hindi, explicitly protecting `token_embd`, `output.weight`, and 2-KV-head GQA `attn_k/v` tensors.

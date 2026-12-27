@@ -1,20 +1,12 @@
 cff-version: 1.2.0
-message: "If you use Alok-30B, its official GGUF quantizations, or its inference engines, please cite this release."
-title: "Alok-30B: Dense Multimodal Hybrid-Reasoning Open-Weights Model"
-version: "1.0.0"
-date-released: "2026-12-26"
-license: "Apache-2.0"
-repository-code: "https://github.com/wrythmai/Alok-30B"
-url: "https://huggingface.co/WrythmAI/Alok-30B"
+message: "If you use Alok-30B in your research or applications, please cite this work."
+title: "Alok-30B v2.0"
+version: "2.0.0"
+date-released: "2026-12-27"
 authors:
   - family-names: "Gurjar"
     given-names: "Shivraj"
     affiliation: "Wrythm AI"
-  - name: "Wrythm AI"
-keywords:
-  - large-language-models
-  - multimodal
-  - reasoning
-  - open-weights
-  - speculative-decoding
-  - gguf
+repository-code: "https://github.com/WrythmAI/Alok-30B"
+url: "https://huggingface.co/WrythmAI/Alok-30B"
+license: Apache-2.0

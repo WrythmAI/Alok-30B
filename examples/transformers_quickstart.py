@@ -1,32 +1,60 @@
-"""Alok-30B Unified 4-Mode Reasoning Dial Quickstart (Hugging Face transformers)."""
+"""Wrythm AI :: Alok-30B v2.0 Transformers Quickstart (4-Mode Reasoning Ladder)."""
 import argparse
+import re
 import torch
-from transformers import AutoTokenizer, AutoModelForMultimodalLM
+from transformers import AutoModelForMultimodalLM, AutoTokenizer
 
 MODEL_ID = "WrythmAI/Alok-30B"
+EOS_IDS = [200001, 200008]
+
+
+def split_channels(raw: str) -> tuple[str, str]:
+    ms = re.search(r"to=self<\|message\|>(.*?)(?:<\|eom\|>|<\|eot\|>|<\|start\|>|$)", raw, re.S)
+    mu = re.search(r"to=user<\|message\|>(.*?)(?:<\|eot\|>|<\|end_of_text\|>|$)", raw, re.S)
+    return (ms.group(1).strip() if ms else ""), (mu.group(1).strip() if mu else raw.strip())
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Alok-30B with configurable reasoning_effort.")
-    parser.add_argument("--effort", choices=["off", "low", "medium", "high"], default="low")
-    parser.add_argument(
+    ap = argparse.ArgumentParser(description="Run Alok-30B v2.0 via Hugging Face Transformers.")
+    ap.add_argument("--model", default=MODEL_ID)
+    ap.add_argument("--effort", choices=["off", "low", "medium", "high"], default="high")
+    ap.add_argument("--max-new-tokens", type=int, default=4096)
+    ap.add_argument(
         "--prompt",
-        default="Implement an O(log n) Lazy Segment Tree in Python supporting range_add and range_max.",
+        default="Write an O(log n) Python LazySegmentTree supporting range_add(l, r, val) and range_max(l, r).",
     )
-    parser.add_argument("--max-new-tokens", type=int, default=2048)
-    args = parser.parse_args()
+    args = ap.parse_args()
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+    tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForMultimodalLM.from_pretrained(
-        MODEL_ID, dtype=torch.bfloat16, device_map="auto", attn_implementation="sdpa"
+        args.model, dtype=torch.bfloat16, device_map="auto", attn_implementation="sdpa"
+    ).eval()
+
+    p_str = tok.apply_chat_template(
+        [{"role": "user", "content": args.prompt}],
+        tokenize=False,
+        add_generation_prompt=True,
+        reasoning_effort=args.effort,
     )
-    messages = [{"role": "user", "content": args.prompt}]
-    prompt = tokenizer.apply_chat_template(
-        messages, tokenize=False, add_generation_prompt=True, reasoning_effort=args.effort
-    )
-    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
-    outputs = model.generate(**inputs, max_new_tokens=args.max_new_tokens, temperature=0.6, top_p=0.95)
-    print(tokenizer.decode(outputs[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))
+    inputs = tok(p_str, return_tensors="pt").to(model.device)
+    pl = inputs["input_ids"].shape[1]
+
+    with torch.no_grad():
+        out = model.generate(
+            **inputs,
+            max_new_tokens=args.max_new_tokens,
+            do_sample=True,
+            temperature=1.0,
+            top_p=0.95,
+            top_k=64,
+            repetition_penalty=1.0,
+            eos_token_id=EOS_IDS,
+            pad_token_id=tok.pad_token_id,
+        )
+    thought, answer = split_channels(tok.decode(out[0, pl:], skip_special_tokens=False))
+    if thought:
+        print(f"=== REASONING ({args.effort}) ===\n{thought}\n")
+    print(f"=== ANSWER ===\n{answer}")
 
 
 if __name__ == "__main__":

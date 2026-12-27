@@ -1,12 +1,13 @@
 {%- if enable_thinking is defined and enable_thinking is sameas false -%}{%- set reasoning_effort = 'off' -%}{%- endif -%}{%- if reasoning_effort is defined and reasoning_effort is not none -%}{%- set _re_s = (reasoning_effort | string | lower | trim) -%}{%- if _re_s in ['off', 'none', 'non-reasoning', 'non_reasoning', '0', 'false'] -%}{%- set reasoning_effort = 'off' -%}{%- endif -%}{%- endif -%}
 {%- set tools = tools | default(none) -%}
 {%- set add_generation_prompt = add_generation_prompt | default(false) -%}
-{%- set reasoning_effort = reasoning_effort | default('xhigh', true) -%}
+{%- set reasoning_effort = reasoning_effort | default('high', true) -%}
 {%- set cutoff_date = cutoff_date | default('2026-02-28') -%}
 {%- set current_date = current_date | default(strftime_now('%Y-%m-%d') if strftime_now is defined else none) -%}
-{%- set reasoning_effort_map = {'off': 0, 'low': 16, 'medium': 48, 'high': 256, 'xhigh': 512} -%}
+{%- if reasoning_effort is string and (reasoning_effort | lower | trim) in ['xhigh', 'max'] -%}{%- set reasoning_effort = 'high' -%}{%- elif reasoning_effort is string and (reasoning_effort | lower | trim) in ['none', 'instant', 'false'] -%}{%- set reasoning_effort = 'off' -%}{%- endif -%}
+{%- set reasoning_effort_map = {'off': 0, 'low': 8, 'medium': 96, 'high': 512} -%}
 {%- if not (reasoning_effort is string and reasoning_effort in reasoning_effort_map) -%}
-    {{- raise_exception('Unsupported reasoning_effort: ' ~ reasoning_effort ~ '. Expected one of: low, medium, high, xhigh.') -}}
+    {{- raise_exception('Unsupported reasoning_effort: ' ~ reasoning_effort ~ '. Expected one of: off, low, medium, high.') -}}
 {%- endif -%}
 {%- set deferred_render_mode = deferred_render_mode | default('tool_name_and_description') -%}
 

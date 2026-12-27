@@ -1,7 +1,9 @@
-# Run directly with zero local setup:
-#   ollama run hf.co/WrythmAI/Alok-30B-GGUF:UD-Q4_K_XL
-# Or build a custom local tag from a downloaded GGUF:
+# Wrythm AI :: Alok-30B v2.0 Ollama Modelfile
+# Use Alok-30B-UD-Q4_K_XL.gguf (24 GB GPU) or Alok-30B-UD-IQ4_XS.gguf (16 GiB GPU)
 FROM ./Alok-30B-UD-Q4_K_XL.gguf
-PARAMETER temperature 0.6
+
+PARAMETER temperature 1.0
 PARAMETER top_p 0.95
+PARAMETER top_k 64
+PARAMETER repeat_penalty 1.0
 PARAMETER num_ctx 32768

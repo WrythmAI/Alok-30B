@@ -1,26 +1,31 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "alok-30b"
-version = "1.0.0"
-description = "Alok-30B: Dense 29.78B Multimodal Hybrid-Reasoning Open-Weights Model & Engines by Wrythm AI"
+version = "2.0.0"
+description = "Wrythm AI Alok-30B v2.0 — 30B Dense Multimodal Reasoning Model Serving & Examples"
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
-authors = [{name = "Shivraj Gurjar — Wrythm AI"}]
+authors = [{ name = "Shivraj Gurjar", email = "shivraj@wrythm.tech" }]
 dependencies = [
-    "torch>=2.5.0",
-    "transformers>=5.0.0",
-    "safetensors>=0.4.5",
-    "accelerate>=1.0.0",
-    "huggingface_hub>=0.27.0",
-    "pillow>=10.0.0",
-    "openai>=1.50.0",
+  "torch>=2.5.0",
+  "transformers>=4.56.0",
+  "safetensors>=0.4.5",
+  "huggingface_hub>=0.28.0",
+  "accelerate>=1.2.0",
+  "pillow>=10.0.0",
+  "openai>=1.55.0",
+  "jinja2>=3.1.4",
 ]
 
 [project.urls]
-Homepage = "https://huggingface.co/WrythmAI/Alok-30B"
-Repository = "https://github.com/wrythmai/Alok-30B"
+Homepage = "https://wrythm.tech"
+Repository = "https://github.com/WrythmAI/Alok-30B"
+Model = "https://huggingface.co/WrythmAI/Alok-30B"
 GGUF = "https://huggingface.co/WrythmAI/Alok-30B-GGUF"
+
+[tool.setuptools.packages.find]
+include = ["engines*"]

@@ -1,26 +1,39 @@
-# Alok-30B Deployment & Hardware Sizing Guide
+# Alok-30B v2.0 — Deployment Guide
 
-## 1. Choosing the Right Release for Your Hardware
+## 1. Official Zero-Penalty Sampling Contract
+| Parameter | Official Value | Notes |
+|---|---|---|
+| `temperature` | `1.0` | Use `0.0` only for deterministic debugging |
+| `top_p` | `0.95` | Standard nucleus sampling |
+| `top_k` | `64` | Embedded in `generation_config.json` |
+| `repetition_penalty` / `repeat_penalty` | `1.0` | Never set `> 1.0` during reasoning |
+| `reasoning_effort` | `off` \| `low` \| `medium` \| `high` | Passed via `chat_template_kwargs` |
 
-| Available VRAM / Unified Memory | Recommended Release | Download Size | Certified Fidelity vs. BF16 | Runtime |
-|---|---|---:|---:|---|
-| **`24 GB` GPU (`RTX 4090 / 3090 / 7900 XTX`)** or **`32 GB` Mac** | **`Alok-30B-UD-Q4_K_XL.gguf`** + `mmproj-Q8_0` | `18.24 GB` (+`2.06 GB`) | **`96.42%` Top-1** (KLD `0.00921`) | `llama.cpp` / Ollama / LM Studio |
-| **`32 GB` GPU (`RTX 5090`)** or **`32–48 GB` Mac** | **`Alok-30B-Q6_K.gguf`** + `mmproj-Q8_0` | `23.19 GB` (+`2.06 GB`) | **`98.63%` Top-1** (KLD `0.00210`) | `llama.cpp` / Ollama / LM Studio |
-| **`48–64 GB` Mac** or **`40–80 GB` Datacenter GPU** | **`Alok-30B-Q8_0.gguf`** + `mmproj-Q8_0` | `29.61 GB` (+`2.06 GB`) | **`98.92%` Top-1** (KLD `0.00087`) | `llama.cpp` / LM Studio |
-| **`80 GB+` (`H100 / H200 / MI300X`)** or **`128 GB` Mac** | **Full `BF16` (`WrythmAI/Alok-30B`)** or **`AlokMetalDecoderV4` FP8** | `59.58 GB` (`33.2 GB` FP8) | **`100.00%` BF16** (`93.75%` FP8) | `vLLM` / `SGLang` / `transformers` / `MetalV4` |
+## 2. Live Published Artifacts & Hardware Matrix
+- **Server BF16:** `WrythmAI/Alok-30B` (`59.6 GB`, 12 shards, Image + Video + 1M context)
+- **Server Drafter:** `WrythmAI/Alok-30B-assistant` (`5.54 GB` BF16 1.5 DFlash-2)
+- **GGUF Suite (`WrythmAI/Alok-30B-GGUF`):**
 
-## 2. Recommended Sampling & Effort Defaults
+| File | Size (GB / GiB) | Protection Recipe | Target Hardware |
+|---|---:|---|---|
+| `Alok-30B-Q8_0.gguf` | `29.61 GB` / `27.58 GiB` | Pure `Q8_0` near-lossless reference | 48–64 GB Mac · A100 / RTX 6000 |
+| `Alok-30B-Q6_K.gguf` | `23.90 GB` / `22.26 GiB` | 128-chunk imatrix + `token_embd`, `output`, `attn_k/v` = `Q8_0` | RTX 5090 32 GB · 36–48 GB Mac |
+| `Alok-30B-UD-Q4_K_XL.gguf` *(Hero 24 GB)* | `20.38 GB` / `18.98 GiB` | 128-chunk imatrix + all `attn_*` & heads `Q8_0` + 13 Global `ffn_down` `Q6_K` | RTX 4090/3090 24 GB · 32 GB Mac |
+| `Alok-30B-UD-IQ4_XS.gguf` *(Hero 16 GiB)* | `16.10 GB` / `14.99 GiB` | 128-chunk imatrix + GQA `attn_k/v` = `Q8_0` + heads `Q6_K` | **16 GB GPU (RTX 4080 / 5070 Ti)** · 24 GB Mac |
+| `mmproj-Alok-30B-Q8_0.gguf` | `2.06 GB` / `1.91 GiB` | 1.5 Image + Video projector (compact) | Pair with any GGUF |
+| `mmproj-Alok-30B-BF16.gguf` | `3.85 GB` / `3.59 GiB` | 1.5 Image + Video projector (lossless) | Pair with `Q8_0` / `Q6_K` |
+| `dflash-Alok-30B-INT4-Q4_K.gguf` | `1.88 GB` / `1.75 GiB` | 1.5 DFlash-2 drafter (`2.43x` lossless verified: `197.7 tok/s`) | `--spec-type draft-dflash2 --spec-draft-n-max 15` |
 
-* **General & Reasoning (`low` / `medium` / `high`):** `temperature = 0.6`, `top_p = 0.95`
-* **Deterministic Coding / Math / Audits:** `temperature = 0.0` (greedy)
-* **Recommended `max_new_tokens`:** `off` (`1024–2048`), `low` (`2048–4096`), `medium` (`4096–8192`), `high` (`4096–16384`)
-
-## 3. Running `llama.cpp` with Vision & Long Context
-
+## 3. Quick Launch
 ```bash
-llama-server \
-  -hf WrythmAI/Alok-30B-GGUF:UD-Q4_K_XL \
-  --mmproj-url https://huggingface.co/WrythmAI/Alok-30B-GGUF/resolve/main/mmproj-Alok-30B-Q8_0.gguf \
-  -ngl 99 --jinja -fa on -c 65536 --cache-type-k q8_0 --cache-type-v q8_0 \
-  --temp 0.6 --top-p 0.95 --port 8080
+# llama.cpp (Vision + Lossless DFlash-2 | requires llama.cpp >= #35153)
+./serving/llama_cpp_serve.sh                       # Default: UD-Q4_K_XL (24 GB)
+ALOK_QUANT=UD-IQ4_XS ./serving/llama_cpp_serve.sh  # 16 GiB GPU tier
+
+# vLLM / SGLang (BF16 + DFlash-2)
+./serving/vllm_serve.sh
+./serving/sglang_serve.sh
+
+# Ollama
+ollama create alok-30b -f serving/Modelfile.ollama && ollama run alok-30b
 ```

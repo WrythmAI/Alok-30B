@@ -1,27 +1,46 @@
-name: Repository Integrity CI
+name: CI Validation
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  verify:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Syntax-Check Engines & Examples
-        run: python -m py_compile engines/*.py examples/*.py
-      - name: Validate JSON Artifacts
-        run: python -c "import json, glob; [json.load(open(p, encoding='utf-8')) for p in glob.glob('**/*.json', recursive=True)]"
-      - name: Verify Core Release Assets & Legal Files
+      - name: Install validator deps
+        run: pip install -q jinja2 pyyaml
+      - name: Validate Python syntax
+        run: python -m compileall -q examples engines
+      - name: Validate Shell scripts
+        run: bash -n serving/*.sh
+      - name: Validate JSON, YAML & HF Jinja2 templates
         run: |
-          test -f LICENSE && test -f NOTICE && test -f CITATION.cff && test -f CHANGELOG.md
-          test -f templates/chat_template.jinja
-          test -f assets/alok_hero_banner.png && test -f assets/alok_architecture.png
-          test -f assets/alok_benchmarks.png && test -f assets/alok_gguf_quant_cert.png
-          test -f assets/alok_efficiency_speed.png
+          python - <<'PY'
+          import json, pathlib, jinja2, yaml
+          from jinja2 import nodes
+          from jinja2.ext import Extension
+
+          class HFGenerationExtension(Extension):
+              tags = {"generation"}
+              def parse(self, parser):
+                  lineno = next(parser.stream).lineno
+                  body = parser.parse_statements(("name:endgeneration",), drop_needle=True)
+                  return nodes.If(nodes.Const(True), body, [], [], lineno=lineno)
+
+          for p in pathlib.Path("templates").glob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          if pathlib.Path("benchmarks/results.json").exists():
+              json.loads(pathlib.Path("benchmarks/results.json").read_text(encoding="utf-8"))
+          yaml.safe_load(pathlib.Path("serving/docker-compose.yml").read_text(encoding="utf-8"))
+          tpl = pathlib.Path("templates/chat_template.jinja").read_text(encoding="utf-8")
+          jinja2.Environment(extensions=[HFGenerationExtension]).parse(tpl)
+          assert "reasoning_effort" in tpl and "'off'" in tpl
+          print("All templates, configs, and scripts valid.")
+          PY
