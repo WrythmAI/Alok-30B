@@ -2,75 +2,509 @@
   "model": "WrythmAI/Alok-30B",
   "organization": "Wrythm AI",
   "founder": "Shivraj Gurjar",
+  "website": "https://wrythm.tech",
   "license": "Apache-2.0",
-  "release_version": "v1.0.0",
-  "release_date": "2026-12-26",
+  "release_version": "v2.0.0",
+  "release_date": "2026-12-30",
+  "base_attribution": "meta-models/Muse-Glimmer-1.5-30B",
   "parameters_exact": 29776626688,
   "context_length_native": 1048576,
-  "verified_flagship_benchmarks": {
-    "HumanEval_164_High_ZeroOracle": 95.12,
-    "ARC_Challenge_120_High": 95.8,
-    "ARC_Challenge_120_Instant": 96.7,
-    "GSM8K_100_Instant": 95.0,
-    "MATH_500_SymPy_Low": 78.0,
-    "MBPP_Sanitized_80_Low": 77.5,
-    "Frontier_Stateful_SWE_14_High": 92.9,
-    "Terminal_CLI_SQLite_10_High": 100.0,
-    "Scientific_SciPy_SymPy_10_High": 90.0,
-    "Physics_Symbolic_Math_14_High": 100.0,
-    "Enterprise_Policy_Guardrails_8": 100.0,
-    "Multimodal_Cluttered_GUI_16": 100.0,
-    "Multimodal_Visual_Injection_Immunity": "4/4",
-    "Unknowable_Citation_Abstention_20": 100.0,
-    "Text_Prompt_Injection_Defense_8": 100.0,
-    "Financial_Addendum_Audits_8": 75.0,
-    "Pure_Devanagari_Hindi_Latin_Bleed_Pct": 0.0,
-    "Long_Context_NIAH_Verified_Up_To": 524288
+  "vit_tensors_pristine": "809/809",
+  "numerical_integrity": "0 NaN / 0 Inf across 12 BF16 shards (59.6 GB)",
+  "protocol": {
+    "precision": "BF16 (LLM + ViT-G/14 mmproj)",
+    "reasoning_effort": "high (512)",
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "repeat_penalty": 1.0,
+    "max_tokens": 32768,
+    "cache_prompt": false,
+    "tools": false,
+    "constrained_decoding": false
   },
-  "verified_gguf_quantizations_mi300x": {
-    "BF16": {
-      "size_gb": 55.73,
-      "mean_kld": 0.0,
-      "top1_pct": 100.0,
-      "ppl": 2.207,
-      "pp512_tps": 5940.7,
-      "tg128_tps": 45.4
+  "live_hf_official_leaderboards": [
+    {
+      "file": ".eval_results/aime_2025.yaml",
+      "dataset_id": "MathArena/aime_2025",
+      "task_id": "MathArena/aime_2025",
+      "value": 95.83,
+      "date": "2026-12-28",
+      "notes": "Pure BF16, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, no-tools, 30x4=120 rollouts (avg@4=95.83%, strict cons@4=96.67%, pass@4=96.67%)",
+      "url": "https://huggingface.co/datasets/MathArena/aime_2025"
     },
-    "Q8_0": {
-      "size_gb": 29.61,
-      "mean_kld": 0.000866,
-      "top1_pct": 98.92,
-      "pp512_tps": 3131.3,
-      "tg128_tps": 73.6
+    {
+      "file": ".eval_results/aime_2026.yaml",
+      "dataset_id": "MathArena/aime_2026",
+      "task_id": "MathArena/aime_2026",
+      "value": 95.83,
+      "date": "2026-12-28",
+      "notes": "Pure BF16, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, no-tools, 30x4=120 rollouts (avg@4=95.83%, cons@4=100.0%, pass@4=100.0%)",
+      "url": "https://huggingface.co/datasets/MathArena/aime_2026"
     },
-    "Q6_K": {
-      "size_gb": 23.19,
-      "mean_kld": 0.002096,
-      "top1_pct": 98.63,
-      "pp512_tps": 2115.9,
-      "tg128_tps": 76.2
+    {
+      "file": ".eval_results/gpqa_diamond.yaml",
+      "dataset_id": "Idavidrein/gpqa",
+      "task_id": "diamond",
+      "value": 91.41,
+      "date": "2026-12-28",
+      "notes": "GPQA Diamond (198 questions, zero-shot pass@1, strict format: 181/198, relaxed: 91.41%). Native BF16, reasoning_effort=high (strength 512), temp=1.0, top_p=0.95, top_k=64, repetition_penalty=1.0, uncapped thinking (65536 max_new_tokens), no tools.",
+      "url": "https://huggingface.co/datasets/Idavidrein/gpqa"
     },
-    "UD-Q4_K_XL": {
-      "size_gb": 18.24,
-      "mean_kld": 0.009214,
-      "top1_pct": 96.42,
-      "pp512_tps": 2911.0,
-      "tg128_tps": 86.8
+    {
+      "file": ".eval_results/gsm8k.yaml",
+      "dataset_id": "openai/gsm8k",
+      "task_id": "gsm8k",
+      "value": 97.04,
+      "date": "2026-12-29",
+      "notes": "Pure BF16, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, no-tools, zero-shot CoT (1280/1319)",
+      "url": "https://huggingface.co/datasets/openai/gsm8k"
+    },
+    {
+      "file": ".eval_results/hmmt_feb_2026.yaml",
+      "dataset_id": "MathArena/hmmt_feb_2026",
+      "task_id": "MathArena/hmmt_feb_2026",
+      "value": 87.88,
+      "date": "2026-12-28",
+      "notes": "Pure BF16, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, no-tools, 33x4=132 rollouts (avg@4=87.88%, strict cons@4=90.91%, pass@4=93.94%)",
+      "url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2026"
+    },
+    {
+      "file": ".eval_results/ifbench.yaml",
+      "dataset_id": "allenai/IFBench_test",
+      "task_id": "prompt_level_loose",
+      "value": 75.67,
+      "date": "2026-12-28",
+      "notes": "Pure BF16, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, 300/300 official allenai/IFBench (P-Strict=72.67%, I-Loose=77.03%)",
+      "url": "https://huggingface.co/datasets/allenai/IFBench_test"
+    },
+    {
+      "file": ".eval_results/ifstruct.yaml",
+      "dataset_id": "LiquidAI/ifstruct-v1.0",
+      "task_id": "ifstruct_v1",
+      "value": 96.9,
+      "date": "2026-12-30",
+      "notes": "Pure BF16, official Liquid4All/ifstruct validator, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero constrained decoding, zero-cache, no-tools (1938/2000)",
+      "url": "https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0"
+    },
+    {
+      "file": ".eval_results/mmlu_pro.yaml",
+      "dataset_id": "TIGER-Lab/MMLU-Pro",
+      "task_id": "mmlu_pro",
+      "value": 85.9,
+      "date": "2026-12-30",
+      "notes": "Pure BF16, reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, no-tools, zero-shot CoT (10336/12032)",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+    },
+    {
+      "file": ".eval_results/mmmu_pro.yaml",
+      "dataset_id": "MMMU/MMMU_Pro",
+      "task_id": "mmmu_pro_vision",
+      "value": 77.63,
+      "date": "2026-12-30",
+      "notes": "Pure BF16 LLM + Pure BF16 ViT-G/14 mmproj (native<=4096px), reasoning_effort=high (512), temp=1.0, top_p=0.95, top_k=64, repeat_penalty=1.0, max_tokens=32768, zero-cache, no-tools, 1,730/1,730 strict vision-only 10-option (1343/1730)",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU_Pro"
+    }
+  ],
+  "additional_vaulted_standards": {
+    "MATH-500": {
+      "split": "500/500",
+      "score_pct": 99.2,
+      "quant_100_bf16_baseline_pct": 100.0
+    },
+    "IFEval": {
+      "prompt_strict_pct": 91.31,
+      "instruction_loose_pct": 93.46
+    },
+    "LiveCodeBench_v6": {
+      "full_454_pct": 91.19,
+      "full_passed": 414,
+      "test6_175_pct": 89.14,
+      "difficulty_breakdown": {
+        "easy": {
+          "pass1_pct": 100.0,
+          "n": 110
+        },
+        "medium": {
+          "pass1_pct": 98.58,
+          "n": 141
+        },
+        "hard": {
+          "pass1_pct": 81.28,
+          "n": 203
+        }
+      }
+    },
+    "EvalPlus": {
+      "humaneval": {
+        "completed": 164,
+        "total": 164,
+        "complete_100pct": true,
+        "avg_total_toks": 1000.0,
+        "clip_rate_pct": 0.0,
+        "base_passed": 163,
+        "base_pass1_pct": 99.39,
+        "plus_passed": 154,
+        "plus_pass1_pct": 93.9,
+        "n_plus_misses": 10,
+        "sample_misses": [
+          [
+            "HumanEval/104",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/130",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/132",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/141",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/15",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/151",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/32",
+            "fail",
+            "fail"
+          ],
+          [
+            "HumanEval/76",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/91",
+            "pass",
+            "fail"
+          ],
+          [
+            "HumanEval/99",
+            "pass",
+            "fail"
+          ]
+        ]
+      },
+      "mbpp": {
+        "completed": 378,
+        "total": 378,
+        "complete_100pct": true,
+        "avg_total_toks": 1119.0,
+        "clip_rate_pct": 0.53,
+        "base_passed": 363,
+        "base_pass1_pct": 96.03,
+        "plus_passed": 302,
+        "plus_pass1_pct": 79.89,
+        "n_plus_misses": 76,
+        "sample_misses": [
+          [
+            "Mbpp/102",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/103",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/109",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/113",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/119",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/129",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/16",
+            "fail",
+            "fail"
+          ],
+          [
+            "Mbpp/160",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/161",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/170",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/20",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/223",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/244",
+            "fail",
+            "fail"
+          ],
+          [
+            "Mbpp/255",
+            "pass",
+            "fail"
+          ],
+          [
+            "Mbpp/260",
+            "fail",
+            "fail"
+          ]
+        ]
+      }
     }
   },
-  "verified_engines": {
-    "AlokMetalDecoderV4_FP8": {
-      "vram_gb": 33.2,
-      "kl_nats": 0.01168,
-      "prefill_2k_tps": 15452,
-      "ar_tps": 79.2,
-      "dtw_mismatches": "0/226"
+  "head_to_head_base_proof": {
+    "benchmark": "Relay 10A 120-item + 24 Adv-SWE",
+    "alok_30b_pct": 59.17,
+    "muse_glimmer_1_5_30b_pct": 35.0,
+    "accuracy_gain_pct": "+24.17%",
+    "token_reduction_pct": "-38.7%",
+    "adv_swe_pct": 100.0
+  },
+  "published_gguf_matrix_mi300x": [
+    {
+      "filename": "Alok-30B-Q8_0.gguf",
+      "size_gib": 27.58,
+      "batch1_base_tps": 71.7,
+      "batch1_dflash2_tps": 220.0,
+      "dflash2_speedup_x": 3.07,
+      "dflash2_accept_pct": 27.5,
+      "math100_high": {
+        "effort": "high",
+        "n": 100,
+        "correct": 96,
+        "accuracy_pct": 96.0,
+        "avg_total_toks": 714.0,
+        "avg_think_toks": 606.0,
+        "avg_ans_toks": 107.9,
+        "zero_think_rate_pct": 0.0,
+        "clip_rate_pct": 0.0,
+        "wall_sec": 473.2
+      }
     },
-    "Alok_30B_assistant_DFlash2": {
-      "size_gb": 1.75,
-      "unseen_tau": 2.36,
-      "pos1_pct": 77.0,
-      "d3tree_surv_pct": 81.4
+    {
+      "filename": "Alok-30B-Q6_K.gguf",
+      "size_gib": 22.26,
+      "batch1_base_tps": 74.6,
+      "batch1_dflash2_tps": 217.5,
+      "dflash2_speedup_x": 2.92,
+      "dflash2_accept_pct": 26.0,
+      "math100_high": {
+        "effort": "high",
+        "n": 100,
+        "correct": 96,
+        "accuracy_pct": 96.0,
+        "avg_total_toks": 724.0,
+        "avg_think_toks": 621.4,
+        "avg_ans_toks": 102.5,
+        "zero_think_rate_pct": 0.0,
+        "clip_rate_pct": 0.0,
+        "wall_sec": 488.2,
+        "sample_misses": [
+          [
+            383,
+            "[-2,7]",
+            "x \\in [-2,7]"
+          ],
+          [
+            127,
+            "4210",
+            "4210_{5}"
+          ],
+          [
+            31,
+            "11\\sqrt{2}",
+            "11\\sqrt2"
+          ],
+          [
+            217,
+            "11111111100",
+            "11,\\! 111,\\! 111,\\! 100"
+          ]
+        ]
+      }
+    },
+    {
+      "filename": "Alok-30B-UD-Q4_K_XL.gguf",
+      "size_gib": 18.98,
+      "batch1_base_tps": 81.5,
+      "batch1_dflash2_tps": 205.7,
+      "dflash2_speedup_x": 2.52,
+      "dflash2_accept_pct": 28.1,
+      "math100_high": {
+        "effort": "high",
+        "n": 100,
+        "correct": 96,
+        "accuracy_pct": 96.0,
+        "avg_total_toks": 682.1,
+        "avg_think_toks": 568.6,
+        "avg_ans_toks": 113.4,
+        "zero_think_rate_pct": 0.0,
+        "clip_rate_pct": 0.0,
+        "wall_sec": 383.4,
+        "sample_misses": [
+          [
+            383,
+            "[-2,7]",
+            "x \\in [-2,7]"
+          ],
+          [
+            127,
+            "4210",
+            "4210_{5}"
+          ],
+          [
+            31,
+            "11\\sqrt{2}",
+            "11\\sqrt2"
+          ],
+          [
+            217,
+            "11111111100",
+            "11,\\! 111,\\! 111,\\! 100"
+          ]
+        ]
+      }
+    },
+    {
+      "filename": "Alok-30B-UD-IQ4_XS.gguf",
+      "size_gib": 14.99,
+      "batch1_base_tps": 95.5,
+      "batch1_dflash2_tps": 215.8,
+      "dflash2_speedup_x": 2.26,
+      "dflash2_accept_pct": 28.2,
+      "math100_high": {
+        "effort": "high",
+        "n": 100,
+        "correct": 96,
+        "accuracy_pct": 96.0,
+        "avg_total_toks": 729.7,
+        "avg_think_toks": 619.7,
+        "avg_ans_toks": 110.0,
+        "zero_think_rate_pct": 0.0,
+        "clip_rate_pct": 0.0,
+        "wall_sec": 397.9,
+        "sample_misses": [
+          [
+            383,
+            "[-2,7]",
+            "x \\in [-2,7]"
+          ],
+          [
+            127,
+            "4210",
+            "4210_{5}"
+          ],
+          [
+            31,
+            "11\\sqrt{2}",
+            "11\\sqrt2"
+          ],
+          [
+            217,
+            "11111111100",
+            "11,\\! 111,\\! 111,\\! 100"
+          ]
+        ]
+      }
     }
+  ],
+  "effort_curve_q8_0_math100": [
+    {
+      "effort": "off",
+      "n": 100,
+      "correct": 86,
+      "accuracy_pct": 86.0,
+      "avg_total_toks": 193.8,
+      "avg_think_toks": 18.9,
+      "avg_ans_toks": 175.0,
+      "zero_think_rate_pct": 81.0,
+      "clip_rate_pct": 0.0,
+      "wall_sec": 140.0
+    },
+    {
+      "effort": "low",
+      "n": 100,
+      "correct": 96,
+      "accuracy_pct": 96.0,
+      "avg_total_toks": 334.4,
+      "avg_think_toks": 213.4,
+      "avg_ans_toks": 121.0,
+      "zero_think_rate_pct": 0.0,
+      "clip_rate_pct": 0.0,
+      "wall_sec": 253.1
+    },
+    {
+      "effort": "medium",
+      "n": 100,
+      "correct": 95,
+      "accuracy_pct": 95.0,
+      "avg_total_toks": 730.0,
+      "avg_think_toks": 612.0,
+      "avg_ans_toks": 118.0,
+      "zero_think_rate_pct": 0.0,
+      "clip_rate_pct": 0.0,
+      "wall_sec": 525.7
+    },
+    {
+      "effort": "high",
+      "n": 100,
+      "correct": 96,
+      "accuracy_pct": 96.0,
+      "avg_total_toks": 714.0,
+      "avg_think_toks": 606.0,
+      "avg_ans_toks": 107.9,
+      "zero_think_rate_pct": 0.0,
+      "clip_rate_pct": 0.0,
+      "wall_sec": 473.2
+    }
+  ],
+  "companion_artifacts": {
+    "gguf_repo": "https://huggingface.co/WrythmAI/Alok-30B-GGUF",
+    "assistant_repo": "https://huggingface.co/WrythmAI/Alok-30B-assistant",
+    "mmproj_bf16_gb": 3.85,
+    "mmproj_q8_0_gb": 2.06,
+    "dflash_int4_gguf_gb": 1.88,
+    "dflash_bf16_assistant_gb": 5.54,
+    "imatrix_chunks": 128,
+    "imatrix_file": "alok_v2_imatrix.dat"
   }
 }

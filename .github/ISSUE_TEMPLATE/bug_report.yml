@@ -1,5 +1,6 @@
 name: Bug Report
-description: Report a bug in inference engines, chat templates, GGUF serving, or examples
+description: Report a bug in serving scripts, examples, templates, or Alok-30B inference.
+title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: dropdown
@@ -7,23 +8,22 @@ body:
     attributes:
       label: Component
       options:
-        - BF16 Safetensors / Transformers
-        - GGUF (llama.cpp / Ollama / LM Studio)
-        - AlokMetalDecoderV4 (FP8 HIP)
-        - Alok High Engine (alok_apex_high.py)
-        - Chat Template / Tool Calling
-        - Multimodal Vision (ViT-G/14 / mmproj)
+        - llama.cpp / GGUF / DFlash-2
+        - vLLM / SGLang Serving
+        - Transformers / Multimodal Vision
+        - Tool Calling / OpenAI Client / CLI
+        - Chat Template / Docs / Benchmarks
     validations:
       required: true
   - type: textarea
-    id: description
+    id: details
     attributes:
-      label: Description & Reproduction
-      description: Provide clear reproduction steps and expected vs. actual behavior.
+      label: Reproduction Steps & Hardware
+      description: Include GPU/RAM, runtime version, quantization, and exact command.
     validations:
       required: true
   - type: textarea
-    id: environment
+    id: logs
     attributes:
-      label: Environment
-      placeholder: "GPU/RAM, OS, transformers / llama.cpp / vLLM version"
+      label: Logs / Traceback
+      render: shell

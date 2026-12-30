@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "If you use Alok-30B in your research or applications, please cite this work."
 title: "Alok-30B v2.0"
 version: "2.0.0"
-date-released: "2026-12-27"
+date-released: "2026-12-30"
 authors:
   - family-names: "Gurjar"
     given-names: "Shivraj"
     affiliation: "Wrythm AI"
 repository-code: "https://github.com/WrythmAI/Alok-30B"
-url: "https://huggingface.co/WrythmAI/Alok-30B"
+url: "https://wrythm.tech"
 license: Apache-2.0
