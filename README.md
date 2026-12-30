@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/WrythmAI/Alok-30B"><img src="https://img.shields.io/badge/Hugging_Face-Alok--30B-10B981?style=flat-square&labelColor=0B0F19" alt="HF Flagship"/></a>
-  <a href="https://huggingface.co/WrythmAI/Alok-30B-GGUF"><img src="https://img.shields.io/badge/GGUF_Suite-14.99_GiB+-38BDF8?style=flat-square&labelColor=0B0F19" alt="GGUF Suite"/></a>
-  <a href="https://huggingface.co/WrythmAI/Alok-30B-assistant"><img src="https://img.shields.io/badge/DFlash--2-3.07x_(220_tok/s)-A78BFA?style=flat-square&labelColor=0B0F19" alt="DFlash-2 Assistant"/></a>
-  <a href="https://huggingface.co/collections/WrythmAI/alok-30b-6b2f8e1718d2a81a94884c5a"><img src="https://img.shields.io/badge/Collection-WrythmAI-334155?style=flat-square&labelColor=0B0F19" alt="HF Collection"/></a>
-  <a href="https://wrythm.tech"><img src="https://img.shields.io/badge/Web-wrythm.tech-10B981?style=flat-square&labelColor=0B0F19" alt="wrythm.tech"/></a>
-  <a href="https://github.com/WrythmAI/Alok-30B/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WrythmAI/Alok-30B/ci.yml?style=flat-square&label=CI&labelColor=0B0F19" alt="CI"/></a>
-  <img src="https://img.shields.io/badge/HF_Leaderboards-9_Live-10B981?style=flat-square&labelColor=0B0F19" alt="9 Live HF Leaderboards"/>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-334155?style=flat-square&labelColor=0B0F19" alt="Apache 2.0"/></a>
+  <a href="https://huggingface.co/WrythmAI/Alok-30B"><img src="https://img.shields.io/badge/Hugging_Face-Alok--30B-FF3B1F?style=flat-square&labelColor=111216" alt="HF Flagship"/></a>
+  <a href="https://huggingface.co/WrythmAI/Alok-30B-GGUF"><img src="https://img.shields.io/badge/GGUF_Suite-14.99_GiB+-23242B?style=flat-square&labelColor=111216" alt="GGUF Suite"/></a>
+  <a href="https://huggingface.co/WrythmAI/Alok-30B-assistant"><img src="https://img.shields.io/badge/DFlash--2-3.07x_(220_tok/s)-23242B?style=flat-square&labelColor=111216" alt="DFlash-2 Assistant"/></a>
+  <a href="https://huggingface.co/collections/WrythmAI/alok-30b-6b2f8e1718d2a81a94884c5a"><img src="https://img.shields.io/badge/Collection-WrythmAI-23242B?style=flat-square&labelColor=111216" alt="HF Collection"/></a>
+  <a href="https://wrythm.tech"><img src="https://img.shields.io/badge/Web-wrythm.tech-23242B?style=flat-square&labelColor=111216" alt="wrythm.tech"/></a>
+  <a href="https://github.com/WrythmAI/Alok-30B/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WrythmAI/Alok-30B/ci.yml?style=flat-square&label=CI&labelColor=111216" alt="CI"/></a>
+  <img src="https://img.shields.io/badge/HF_Leaderboards-9_Live-23242B?style=flat-square&labelColor=111216" alt="9 Live HF Leaderboards"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-23242B?style=flat-square&labelColor=111216" alt="Apache 2.0"/></a>
 </p>
 
 <p align="center">
